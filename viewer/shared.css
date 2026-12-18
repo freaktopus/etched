@@ -1,0 +1,40 @@
+/* The plain look of both pages: flat tiles, thin lines, square corners. The circuit and the 3D view get the space;
+   microphone, verdict, votes and facts share one slim strip (#info).
+   --freak is the Freaktopus coral: current page or sheet, main button. --logo is the green of a circuit board: the gate logo, also in logo.svg and the tab icon. --on marks a winner or a warning, --read is for readings. */
+:root { --freak: #d9554e; --logo: #0fa67f; --bg: #080b0d; --line: #262f33; --text: #dde5e6; --dim: #9eabae; --edge: #66757b; --on: #ff3040; --read: #17f0b5; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { height: 100dvh; min-height: 680px; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--bg); color: var(--text); font: 500 14px/1.35 "Anek Devanagari", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+button, nav a, :where(#github) { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: .3em 9px 0; font: inherit; line-height: 1; color: var(--dim); background: none; border: 0; text-decoration: none; cursor: pointer; }   /* the letters of this font sit high in their line: .3em centres them */
+.box { height: 34px; padding-inline: 13px; color: var(--text); background: var(--bg); border: 1px solid var(--edge); }   /* a button that has to be seen: other pages, and the switches on top of the race */
+button:hover:not(:disabled), nav a:hover, #github:hover { color: var(--text); background: var(--line); }
+button:disabled { opacity: .45; cursor: default; }
+:is(button, a, input, canvas, #grid):focus-visible { outline: 2px solid var(--freak); outline-offset: -2px; }
+:is(nav a[aria-current], button[aria-pressed="true"]) { color: var(--text); box-shadow: inset 0 -2px var(--freak); }
+h1 { font-weight: 700; line-height: 1.1; } h2 { font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--dim); }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding: 5px 12px; border-bottom: 1px solid var(--line); font-size: 15px; }
+#home { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; line-height: 1; } #home svg { width: 26px; height: 26px; fill: var(--logo); } #home span { padding-top: .3em; }
+#tabs, #zoom { display: flex; flex-wrap: wrap; } nav { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } nav span { margin-left: auto; padding: .3em 4px 0 0; color: var(--dim); }
+
+#people, #viewcount, #like, #github { display: flex; align-items: center; gap: 6px; } #github svg, #people svg { width: 16px; height: 16px; fill: currentColor; } #github svg { margin-top: -.3em; }
+#info > section:last-child { position: relative; } #people { position: absolute; top: 3px; right: 6px; gap: 4px; color: var(--dim); } #people b { font-weight: 500; } #people :is(b, .word) { padding-top: .2em; line-height: 1; } #viewcount { gap: 5px; }
+#like { height: 26px; padding: 0 6px; gap: 5px; } #like .word { position: absolute; clip-path: inset(50%); } #like svg { width: 14px; height: 14px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; } #like:disabled { opacity: 1; } #like:disabled svg { fill: var(--freak); stroke: var(--freak); }
+
+main { display: grid; min-height: 0; }
+.tile { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); } .tile canvas { display: block; width: 100%; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; min-height: 33px; padding: 0 12px; border-bottom: 1px solid var(--line); } .bar h2 { margin-right: 6px; padding-top: .3em; font-size: 14px; color: var(--text); } .bar button { padding-inline: 7px; } .bar > :last-child:not(h2) { margin-left: auto; } #tabs button.win { color: var(--read); }
+#schematic { flex: 1; min-height: 0; height: 0; cursor: grab; touch-action: none; } .note { padding: 6px 12px 4px; min-height: 44px; border-top: 1px solid var(--line); font-size: 13px; line-height: 17px; color: var(--dim); }
+#stage { position: relative; flex: 1; min-height: 0; } #stage canvas { position: absolute; inset: 0; height: 100%; cursor: grab; } #caption { padding-top: .3em; font-size: 13px; color: var(--dim); }
+#go { height: 38px; padding-inline: 20px; font-size: 16px; font-weight: 650; color: #1a0403; background: var(--freak); } #go:hover { color: #1a0403; background: #e8706a; }
+.maker { font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--dim); } .maker b { color: var(--text); font-weight: 600; } .ampixa { height: 16px; margin-left: .15em; vertical-align: -4.5px; fill: var(--text); }
+
+#info { grid-area: info; display: grid; border-top: 1px solid var(--line); font-size: 13px; } #info > section { padding: 9px 12px 8px; min-width: 0; } #info > section + section { border-left: 1px solid var(--line); } #info h2 { margin-bottom: 5px; }
+#word { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; } #word.yes { color: var(--read); } #word.no { color: var(--on); } #why { color: var(--dim); text-wrap: balance; }
+#bars { list-style: none; padding: 0; } #bars button { display: grid; grid-template-columns: var(--name, 4em) minmax(0, 1fr) 2.6em; gap: 8px; width: 100%; height: 17px; padding: .2em 0 0; text-align: left; }
+#bars span { height: 6px; margin-top: -.3em; background: linear-gradient(var(--read), var(--read)) 0 / calc(var(--v, 0) * 100%) 100% no-repeat var(--line); } #bars b { font-weight: 500; text-align: right; }
+#bars .win, #bars .win b { color: var(--text); font-weight: 650; }
+dl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; } dt { color: var(--dim); } dd { font-size: 16px; font-weight: 650; line-height: 1.25; } dd small { display: block; font-size: 13px; font-weight: 500; color: var(--dim); text-wrap: balance; }
+
+@media (max-width: 1060px) { body { height: auto; } main { grid-template: none / minmax(0, 1fr) !important; } main > * { grid-area: auto !important; border-left: 0 !important; border-top: 1px solid var(--line); } #sheet { height: 80dvh; } #net { height: 56dvh; } }
+@media (max-width: 640px) { header { gap: 0 8px; padding-inline: 12px; } nav { display: contents; } nav span, nav .box, #github { order: 2; } header::after { content: ""; order: 1; flex-basis: 100%; } header .word { position: absolute; clip-path: inset(50%); } nav span { margin: 0; padding-left: 0; } nav .box { flex: 1; padding-inline: 4px; white-space: nowrap; } nav .box, #github { height: 40px; margin: 4px 0; }   /* the empty ::after pushes "Also try" and its links onto a row of their own */ #info { grid-template-columns: minmax(0, 1fr) !important; } #info > section + section { border-left: 0; border-top: 1px solid var(--line); } #bars button { height: 24px; } #caption { display: none; } }

@@ -1,0 +1,1 @@
+{"what": "three networks, each scored on recording runs it never trained on; rows are the true word, columns the answer", "classes": ["baya", "daya", "chito", "susto", "nothing"], "table": [[43, 15, 0, 1, 1], [9, 51, 0, 0, 0], [0, 0, 60, 0, 0], [0, 0, 0, 59, 1], [3, 0, 1, 3, 303]], "loud_non_words_wrong": 0.23666666666666666}

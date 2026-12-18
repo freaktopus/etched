@@ -1,0 +1,2 @@
+One-second clips from the Multilingual Spoken Words Corpus by MLCommons, https://mlcommons.org/datasets/multilingual-spoken-words/
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Changed: converted to 16 kHz WAV and renamed. The folder nothing holds other words from the same collection.

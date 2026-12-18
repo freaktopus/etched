@@ -1,0 +1,11 @@
+# the recordings: my own voice, and 385 MB of English clips that get_english.py can fetch again
+voice_data/
+voice_data_en/
+# training leftovers: the finished circuits are in etched_*_circuit.json
+*.pt
+*.npz
+__pycache__/
+# the built site, the plan, and the earlier look of the race
+_site/
+docs/voice-race-plan.md
+voice/index_en.html
